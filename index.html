@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Spinner Wheel</title>
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+  <div class="wheel-container">
+    <div class="pointer"></div>
+    <canvas id="wheel" width="400" height="400"></canvas>
+  </div>
+
+  <div class="controls">
+    <!--<h2>Spinner Controls</h2>-->
+    <button id="spinBtn">Spin the Wheel</button>
+    <div class="name-list" id="nameList"></div>
+  </div>
+
+  <!-- Winner Modal -->
+  <!-- Winner Modal (non-blocking) -->
+  <div id="winnerModal" class="modal" aria-hidden="true">
+    <div class="modal__dialog">
+      <button class="modal__close" id="modalCloseBtn">×</button>
+
+      <div class="modal__content">
+        <div class="modal__badge">🎉</div>
+        <!--<h3 class="modal__title">Winner</h3>-->
+        <div class="modal__name" id="winnerName">—</div>
+
+        <div class="modal__actions">
+          <button id="spinAgainBtn" class="modal__btn modal__btn--secondary">
+            Spin Again
+          </button>
+          <button id="modalOkBtn" class="modal__btn modal__btn--primary">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

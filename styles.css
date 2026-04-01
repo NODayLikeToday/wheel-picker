@@ -1,0 +1,161 @@
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #f5f7fa;
+  margin: 0;
+  padding: 24px;
+  display: flex;
+  gap: 32px;
+}
+
+.wheel-container {
+  position: relative;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+canvas {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  display: block;
+}
+
+.pointer {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-bottom: 20px solid #e53935;
+}
+
+.controls {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  min-width: 260px;
+}
+
+.controls button {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  background: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+
+.name-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.name-item input {
+  margin-right: 8px;
+}
+
+.name-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* ✅ two equal columns */
+  column-gap: 16px;
+  row-gap: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+
+/* ===== MODAL ===== */
+
+/* ===== NON-BLOCKING MODAL ===== */
+
+.modal {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+
+  display: none;
+  pointer-events: none; /* allow clicks through container */
+}
+
+.modal.is-open {
+  display: block;
+}
+.modal.is-open ~ .wheel-container {
+  filter: blur(1px);
+}
+
+
+.modal__dialog {
+  pointer-events: auto; /* dialog itself is clickable */
+
+  background: white;
+  width: min(480px, calc(100vw - 32px));
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  padding: 24px;
+  position: relative;
+}
+
+.modal__badge {
+  font-size: 42px;
+  text-align: center;
+}
+
+.modal__name {
+  font-size: 36px;
+  font-weight: 800;
+  color: #1976d2;
+  margin: 12px 0;
+  text-align: center;
+}
+
+.modal__actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.modal__btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.modal__btn--primary {
+  background: #1976d2;
+  color: white;
+  border: none;
+}
+
+.modal__btn--secondary {
+  background: #e3f2fd;
+  color: #1976d2;
+  border: none;
+}
+
+.modal__close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-size: 26px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
